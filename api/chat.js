@@ -40,7 +40,7 @@ module.exports = async (req, res) => {
       const r = await fetch('https://ai-gateway.vercel.sh/v1/chat/completions', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
-        body: JSON.stringify({ model, max_tokens: 350, temperature: 0.3, messages: [{ role: 'system', content: SYSTEM }, ...clean] })
+        body: JSON.stringify({ model, max_tokens: 400, messages: [{ role: 'system', content: SYSTEM }, ...clean] })
       });
       const data = await r.json().catch(() => ({}));
       if (!r.ok) { console.error('gateway', model, r.status, JSON.stringify(data).slice(0, 300)); continue; }
