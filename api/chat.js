@@ -1,6 +1,8 @@
 // Agente de información del sitio web (Taller Springer Tuning Shop).
 // Usa Vercel AI Gateway con el token OIDC del proyecto (sin claves guardadas).
-const MODEL = 'anthropic/claude-haiku-5.5';
+// Se prueban en orden: el primero que la cuenta pueda usar responde.
+// Con crédito comprado en AI Gateway responde Claude; en el plan gratis, Mistral.
+const MODELS = ['anthropic/claude-haiku-5.5', 'mistral/mistral-5-nano', 'nvidia/nemotron-3.5-lightning-free'];
 
 const SYSTEM = `Sos el asistente virtual del sitio web de Taller Springer Tuning Shop, un taller de motos en Playas del Coco, Guanacaste, Costa Rica.
 Respondé en el mismo idioma que el cliente (español o inglés). Sé breve (2 a 4 oraciones), amable y directo. Trato tico respetuoso (usted).
@@ -33,18 +35,18 @@ module.exports = async (req, res) => {
   const token = process.env.AI_GATEWAY_API_KEY || req.headers['x-vercel-oidc-token'] || process.env.VERCEL_OIDC_TOKEN;
   if (!token) { res.status(500).json({ error: 'Sin acceso al modelo' }); return; }
 
-  try {
-    const r = await fetch('https://ai-gateway.vercel.sh/v1/chat/completions', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
-      body: JSON.stringify({ model: MODEL, max_tokens: 350, temperature: 0.3, messages: [{ role: 'system', content: SYSTEM }, ...clean] })
-    });
-    const data = await r.json().catch(() => ({}));
-    if (!r.ok) { console.error('gateway', r.status, JSON.stringify(data).slice(0, 500)); res.status(502).json({ error: 'El asistente no está disponible' }); return; }
-    const reply = data.choices && data.choices[0] && data.choices[0].message && data.choices[0].message.content;
-    res.status(200).json({ reply: reply || '' });
-  } catch (e) {
-    console.error(e);
-    res.status(502).json({ error: 'El asistente no está disponible' });
+  for (const model of MODELS) {
+    try {
+      const r = await fetch('https://ai-gateway.vercel.sh/v1/chat/completions', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
+        body: JSON.stringify({ model, max_tokens: 350, temperature: 0.3, messages: [{ role: 'system', content: SYSTEM }, ...clean] })
+      });
+      const data = await r.json().catch(() => ({}));
+      if (!r.ok) { console.error('gateway', model, r.status, JSON.stringify(data).slice(0, 300)); continue; }
+      const reply = data.choices && data.choices[0] && data.choices[0].message && data.choices[0].message.content;
+      if (reply) { res.status(200).json({ reply }); return; }
+    } catch (e) { console.error(model, e); }
   }
+  res.status(502).json({ error: 'El asistente no está disponible' });
 };
