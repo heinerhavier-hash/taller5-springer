@@ -291,7 +291,7 @@ document.getElementById('next').addEventListener('click',()=>step(1));
 g.addEventListener('keydown',e=>{if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)});
 const root=document.documentElement,btn=document.getElementById('lang');
 const chatin=document.getElementById('chatin');
-const setLang=l=>{root.dataset.lang=l;root.lang=l;btn.textContent=l==='en'?'🇨🇷 Español':'English';chatin.placeholder=l==='en'?'Type your question…':'Escriba su pregunta…';try{localStorage.setItem('lang',l)}catch(e){}};
+const setLang=l=>{root.dataset.lang=l;root.lang=l;btn.textContent=l==='en'?'Español':'English';chatin.placeholder=l==='en'?'Type your question…':'Escriba su pregunta…';try{localStorage.setItem('lang',l)}catch(e){}};
 let saved=(navigator.language||'es').startsWith('en')?'en':'es';try{saved=localStorage.getItem('lang')||saved}catch(e){}
 setLang(saved);
 btn.addEventListener('click',()=>setLang(root.dataset.lang==='en'?'es':'en'));
