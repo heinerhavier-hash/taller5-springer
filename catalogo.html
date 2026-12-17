@@ -169,6 +169,7 @@ const norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 let P=[],cat='',cart={};
 try{cart=JSON.parse(localStorage.getItem('pedido')||'{}')}catch(e){}
 const save=()=>{try{localStorage.setItem('pedido',JSON.stringify(cart))}catch(e){}};
+const src=f=>/^https?:/.test(f)?f:'/'+f;
 const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const noimg='<div class="noimg"><img src="/icon-192.png" alt=""></div>';
 
@@ -187,20 +188,20 @@ function render(){
   const words=q.split(/\s+/).filter(Boolean);
   const list=P.filter(p=>(!cat||p.categoria===cat)&&words.every(w=>norm(p.nombre+' '+p.descripcion+' '+p.categoria).includes(w)));
   $('count').textContent=L().n(list.length,P.length);
-  $('grid').innerHTML=list.length?list.map(p=>`<article class="p"><button class="ph" type="button" data-open="${p.id}" aria-label="${esc(p.nombre)}">${p.foto?`<img src="/${p.foto}" alt="${esc(p.nombre)}" loading="lazy" width="320" height="320">`:noimg}${p.disponible?'':`<span class="tag out">${L().out}</span>`}</button><div class="b"><h3>${esc(p.nombre)}</h3>${p.descripcion?`<p class="d">${esc(p.descripcion)}</p>`:''}<div class="row"><span class="price">${fmt(p.precio)}</span>${addBtn(p)}</div></div></article>`).join(''):`<p class="empty">${L().none}</p>`;
+  $('grid').innerHTML=list.length?list.map(p=>`<article class="p"><button class="ph" type="button" data-open="${p.id}" aria-label="${esc(p.nombre)}">${p.foto?`<img src="${src(p.foto)}" alt="${esc(p.nombre)}" loading="lazy" width="320" height="320">`:noimg}${p.disponible?'':`<span class="tag out">${L().out}</span>`}</button><div class="b"><h3>${esc(p.nombre)}</h3>${p.descripcion?`<p class="d">${esc(p.descripcion)}</p>`:''}<div class="row"><span class="price">${fmt(p.precio)}</span>${addBtn(p)}</div></div></article>`).join(''):`<p class="empty">${L().none}</p>`;
 }
 function drawCart(){
   const ids=Object.keys(cart).filter(id=>P.some(p=>p.id===id));
   const n=ids.reduce((s,id)=>s+cart[id],0);
   $('cartn').textContent=n;
   let tot=0;
-  $('lines').innerHTML=ids.length?ids.map(id=>{const p=P.find(x=>x.id===id);tot+=p.precio*cart[id];return `<div class="ln">${p.foto?`<img src="/${p.foto}" alt="">`:'<div class="ni"></div>'}<div><div class="nm">${esc(p.nombre)}</div><div class="pr">${fmt(p.precio)}</div></div><div class="qty"><button type="button" data-dec="${id}" aria-label="−">−</button><span>${cart[id]}</span><button type="button" data-inc="${id}" aria-label="+">+</button></div></div>`}).join(''):`<p class="empty">${L().empty}</p>`;
+  $('lines').innerHTML=ids.length?ids.map(id=>{const p=P.find(x=>x.id===id);tot+=p.precio*cart[id];return `<div class="ln">${p.foto?`<img src="${src(p.foto)}" alt="">`:'<div class="ni"></div>'}<div><div class="nm">${esc(p.nombre)}</div><div class="pr">${fmt(p.precio)}</div></div><div class="qty"><button type="button" data-dec="${id}" aria-label="−">−</button><span>${cart[id]}</span><button type="button" data-inc="${id}" aria-label="+">+</button></div></div>`}).join(''):`<p class="empty">${L().empty}</p>`;
   $('tot').textContent=fmt(tot);
   $('send').disabled=!ids.length;
 }
 function setQty(id,q){if(q>0)cart[id]=q;else delete cart[id];save();drawCart();render();if($('dlg').open)fillDlg(id)}
 function openCart(on){$('cart').classList.toggle('on',on);$('shade').classList.toggle('on',on);$('cart').setAttribute('aria-hidden',!on);$('cartbtn').setAttribute('aria-expanded',on);document.body.style.overflow=on?'hidden':'';if(on)$('cartx').focus()}
-function fillDlg(id){const p=P.find(x=>x.id===id);$('dimg').innerHTML=p.foto?`<img src="/${p.foto}" alt="${esc(p.nombre)}">`:noimg;$('dcat').textContent=L().cat(p.categoria);$('dname').textContent=p.nombre;$('ddesc').textContent=p.descripcion;$('dprice').textContent=fmt(p.precio);const b=$('dadd');b.outerHTML=addBtn(p).replace('<button','<button id="dadd"')}
+function fillDlg(id){const p=P.find(x=>x.id===id);$('dimg').innerHTML=p.foto?`<img src="${src(p.foto)}" alt="${esc(p.nombre)}">`:noimg;$('dcat').textContent=L().cat(p.categoria);$('dname').textContent=p.nombre;$('ddesc').textContent=p.descripcion;$('dprice').textContent=fmt(p.precio);const b=$('dadd');b.outerHTML=addBtn(p).replace('<button','<button id="dadd"')}
 document.addEventListener('click',e=>{
   const t=e.target.closest('button');if(!t)return;
   if(t.dataset.c!==undefined){cat=t.dataset.c;chips();render();window.scrollTo({top:0})}
@@ -225,7 +226,10 @@ const setLang=l=>{root.dataset.lang=l;root.lang=l;lb.textContent=l==='en'?'Espa�
 let saved=(navigator.language||'es').startsWith('en')?'en':'es';try{saved=localStorage.getItem('lang')||saved}catch(e){}
 setLang(saved);lb.onclick=()=>setLang(root.dataset.lang==='en'?'es':'en');
 const pre=new URLSearchParams(location.search);
-fetch('/data/productos.json').then(r=>r.json()).then(d=>{P=d;if(pre.get('q'))$('q').value=pre.get('q');if(pre.get('cat'))cat=pre.get('cat');chips();render();drawCart()});
+const SB='https://qljqsaaxhfvfvdnrywha.supabase.co/rest/v1/inventario?select=id,nombre,categoria,descripcion,precio_venta,cantidad,foto_url&publicar=eq.true&order=categoria,nombre';
+const KEY='sb_publishable_JVnl19egjC3MPe-24ccb9g_9nkal_xR';
+const live=()=>fetch(SB,{headers:{apikey:KEY,Authorization:'Bearer '+KEY}}).then(r=>{if(!r.ok)throw r.status;return r.json()}).then(d=>{if(!Array.isArray(d)||!d.length)throw 'vacio';return d.map(x=>({id:String(x.id),nombre:x.nombre||'',descripcion:x.descripcion||'',precio:Number(x.precio_venta)||0,categoria:x.categoria||'Otros',foto:x.foto_url||null,disponible:(x.cantidad==null)||Number(x.cantidad)>0}))});
+live().catch(()=>fetch('/data/productos.json').then(r=>r.json())).then(d=>{P=d;if(pre.get('q'))$('q').value=pre.get('q');if(pre.get('cat'))cat=pre.get('cat');chips();render();drawCart()});
 }
 </script>
 </body>
