@@ -22,7 +22,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <!-- google-site-verification: se agrega aquí al verificar Search Console -->
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"MotorcycleRepair","name":"Taller Springer Tuning Shop","url":"https://springertuningshop.com/","image":"https://springertuningshop.com/og.jpg","logo":"https://springertuningshop.com/icon-512.png","telephone":"+50660621919","address":{"@type":"PostalAddress","streetAddress":"G7XV+295, Porvenir, camino a Ocotal, de la iglesia Piedra Angular 500 m este y 100 m norte","addressLocality":"Playas del Coco","addressRegion":"Guanacaste","addressCountry":"CR"},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],"opens":"08:30","closes":"17:30"}],"geo":{"@type":"GeoCoordinates","latitude":10.547562,"longitude":-85.706563},"hasMap":"https://www.google.com/maps/search/?api=1&query=G7XV%2B295%20Playas%20del%20Coco%2C%20Costa%20Rica","areaServed":"Guanacaste","availableLanguage":["es","en"],"sameAs":["https://www.instagram.com/tallerspringer_tunignshop/"]}
+{"@context":"https://schema.org","@type":"MotorcycleRepair","name":"Taller Springer Tuning Shop","url":"https://springertuningshop.com/","image":"https://springertuningshop.com/og.jpg","logo":"https://springertuningshop.com/icon-512.png","telephone":"+50660621919","address":{"@type":"PostalAddress","streetAddress":"G7XV+295, Porvenir, camino a Ocotal, de la iglesia Piedra Angular 500 m este y 100 m norte","addressLocality":"Playas del Coco","addressRegion":"Guanacaste","addressCountry":"CR"},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],"opens":"08:30","closes":"17:30"}],"geo":{"@type":"GeoCoordinates","latitude":10.547562,"longitude":-85.706563},"hasMap":"https://maps.google.com/?cid=3640450421635796869","areaServed":"Guanacaste","availableLanguage":["es","en"],"sameAs":["https://www.instagram.com/tallerspringer_tunignshop/"]}
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -120,8 +120,16 @@ nav .wrap{display:flex;align-items:center;gap:16px;padding:10px max(5vw,16px);ma
 .visit .btn.ghost{background:none;border-color:#fff;color:#fff}
 
 footer .map{margin:0 calc(-1*max(5vw,16px)) 24px;background:var(--bg2);text-align:center;padding-bottom:20px}
-footer .map iframe{width:100%;height:clamp(260px,40vw,380px);border:0;display:block;margin-bottom:20px;filter:grayscale(.2) contrast(1.05)}
-footer .map .btn{display:inline-flex}
+#mapa{width:100%;height:clamp(300px,42vw,420px);margin-bottom:20px;background:#aadaff;z-index:0}
+.mapbtns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;padding:0 16px}
+.pin{position:relative;width:64px;height:78px}
+.pin .c{position:absolute;left:0;top:0;width:64px;height:64px;border-radius:50%;background:#0c0c0e;border:4px solid var(--red);box-shadow:0 6px 18px rgba(0,0,0,.45);overflow:hidden;display:grid;place-items:center}
+.pin .c img{width:100%;height:100%;object-fit:cover}
+.pin:after{content:"";position:absolute;left:50%;bottom:0;transform:translateX(-50%);border:12px solid transparent;border-top:16px solid var(--red);border-bottom:0}
+.pin .pulse{position:absolute;left:50%;bottom:-6px;width:18px;height:8px;margin-left:-9px;border-radius:50%;background:rgba(0,0,0,.35)}
+.leaflet-popup-content{font:15px/1.4 Barlow,system-ui,sans-serif;color:#111;margin:12px 14px}
+.leaflet-popup-content b{font-family:"Barlow Condensed",sans-serif;font-style:italic;font-size:20px;color:var(--red2)}
+.leaflet-popup-content a{color:var(--red2);font-weight:600}
 footer{padding:0 max(5vw,16px) calc(28px + env(safe-area-inset-bottom));color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
 footer .wrap{display:flex;gap:16px;justify-content:space-between;flex-wrap:wrap}
 @media(max-width:600px){footer{padding-bottom:calc(150px + env(safe-area-inset-bottom))}footer .wrap{flex-direction:column;gap:8px}}
@@ -254,7 +262,7 @@ footer .wrap{display:flex;gap:16px;justify-content:space-between;flex-wrap:wrap}
       <h2><span class="es">Visítenos</span><span class="en">Visit us</span></h2>
       <div class="k"><span class="es">Dirección</span><span class="en">Address</span></div>
       <p><strong>G7XV+295 Playas del Coco</strong><br><span class="es">Porvenir. Camino a Ocotal: de la iglesia Piedra Angular, 500 m este y 100 m norte.</span><span class="en">Porvenir. On the road to Ocotal: from Piedra Angular church, 500 m east and 100 m north.</span></p>
-      <div class="ctas"><a class="btn" href="https://www.google.com/maps/search/?api=1&query=G7XV%2B295%20Playas%20del%20Coco%2C%20Costa%20Rica" target="_blank" rel="noopener"><span class="es">Abrir en Google Maps</span><span class="en">Open in Google Maps</span></a></div>
+      <div class="ctas"><a class="btn" href="https://maps.google.com/?cid=3640450421635796869" target="_blank" rel="noopener"><span class="es">Abrir en Google Maps</span><span class="en">Open in Google Maps</span></a></div>
     </div>
     <div>
       <div class="k"><span class="es">Horario</span><span class="en">Hours</span></div>
@@ -268,8 +276,8 @@ footer .wrap{display:flex;gap:16px;justify-content:space-between;flex-wrap:wrap}
 
 <footer>
   <div class="map">
-    <iframe title="Mapa: Taller Springer en Playas del Coco" src="https://maps.google.com/maps?q=G7XV%2B295%20Playas%20del%20Coco%2C%20Costa%20Rica&z=15&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
-    <a class="btn wa" href="https://www.google.com/maps/search/?api=1&query=G7XV%2B295%20Playas%20del%20Coco%2C%20Costa%20Rica" target="_blank" rel="noopener"><span class="es">Abrir en Google Maps</span><span class="en">Open in Google Maps</span></a>
+    <div id="mapa" role="region" aria-label="Mapa: Taller Springer en G7XV+295 Playas del Coco"></div>
+    <div class="mapbtns"><a class="btn wa" href="https://www.google.com/maps/dir/?api=1&amp;destination=10.547562,-85.706563" target="_blank" rel="noopener"><span class="es">Cómo llegar</span><span class="en">Get directions</span></a><a class="btn ghost" href="https://maps.google.com/?cid=3640450421635796869" target="_blank" rel="noopener"><span class="es">Ver en Google Maps</span><span class="en">View on Google Maps</span></a></div>
   </div>
   <div class="wrap">
     <span>© 2026 Taller Springer Tuning Shop · Playas del Coco, Guanacaste, Costa Rica</span>
@@ -344,6 +352,25 @@ form.addEventListener('submit',async e=>{e.preventDefault();const q=chatin.value
   try{const r=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages:hist.slice(-10)})});const d=await r.json();if(!r.ok||!d.reply)throw 0;wait.innerHTML=fmt(d.reply);hist.push({role:'assistant',content:d.reply})}
   catch(err){wait.innerHTML=fmt(root.dataset.lang==='en'?'Sorry, I can\'t answer right now. Write to us on WhatsApp: https://wa.me/50660621919':'Disculpe, no puedo responder ahora. Escríbanos por WhatsApp: https://wa.me/50660621919')}
   busy=false;log.scrollTop=log.scrollHeight});
+}
+</script>
+<script>
+{
+const el=document.getElementById('mapa');let done=false;
+const LAT=10.547562,LNG=-85.706563;
+function load(){if(done)return;done=true;
+  const css=document.createElement('link');css.rel='stylesheet';css.href='/vendor/leaflet/leaflet.css';document.head.appendChild(css);
+  const sc=document.createElement('script');sc.src='/vendor/leaflet/leaflet.js';sc.onload=init;document.head.appendChild(sc);}
+function init(){
+  const en=document.documentElement.dataset.lang==='en';
+  const m=L.map(el,{scrollWheelZoom:false,tap:true}).setView([LAT,LNG],15);
+  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(m);
+  const icon=L.divIcon({className:'',html:'<div class="pin"><div class="pulse"></div><div class="c"><img src="/icon-192.png" alt=""></div></div>',iconSize:[64,78],iconAnchor:[32,78],popupAnchor:[0,-74]});
+  const dir='https://www.google.com/maps/dir/?api=1&destination='+LAT+','+LNG;
+  L.marker([LAT,LNG],{icon,title:'Taller Springer Tuning Shop',alt:'Taller Springer Tuning Shop'}).addTo(m)
+   .bindPopup('<b>Taller Springer Tuning Shop</b><br>G7XV+295 Playas del Coco<br>'+(en?'Mon–Sat 8:30–5:30':'Lun–Sáb 8:30–5:30')+'<br><a href="'+dir+'" target="_blank" rel="noopener">'+(en?'Get directions':'Cómo llegar')+' →</a>').openPopup();
+}
+if('IntersectionObserver' in window){const io=new IntersectionObserver(e=>{if(e.some(x=>x.isIntersecting)){io.disconnect();load()}},{rootMargin:'600px'});io.observe(el)}else load();
 }
 </script>
 </body>

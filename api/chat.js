@@ -11,7 +11,7 @@ Datos del taller (solo estos, no inventés otros):
 - Servicios: mecánica general (afinado, carburador, frenos, clutch, retenedores, válvulas, mantenimiento preventivo), overhaul de motor, pintura (marcos, tanques, tapas, aros, bocinas, cálipers, motores; mate o brillante), aros (enrayado, alineado, centrado), sistema eléctrico (luces, direccionales, flasher, llavines, bobinas, cableado), cambio de aceite y lubricación, kit de arrastre, líquido de frenos, suspensión, enderezado de marco, cambio de careta, instalación de escapes, cotización e instalación de repuestos. También llevan la moto a Dekra para la revisión técnica.
 - Repuestos que han tenido: piñones traseros 42T, 50T y 51T para KX 250 y 450F (verde y negro, por encargo), filtros de aire, escapes, luces LED, discos y mazas.
 - Horario: lunes a sábado, 8:30 a. m. a 5:30 p. m.
-- Dirección exacta: G7XV+295 Playas del Coco (Porvenir). Camino a Ocotal: de la iglesia Piedra Angular, 500 m este y 100 m norte. Google Maps: https://www.google.com/maps/search/?api=1&query=G7XV%2B295%20Playas%20del%20Coco
+- Dirección exacta: G7XV+295 Playas del Coco (Porvenir). Camino a Ocotal: de la iglesia Piedra Angular, 500 m este y 100 m norte. Google Maps: https://maps.google.com/?cid=3640450421635796869
 - WhatsApp y teléfono: 6062-1919 (https://wa.me/50660621919) y 6084-5340 (https://wa.me/50660845340).
 - Instagram: @tallerspringer_tunignshop
 - Atienden en español e inglés. Calificación 5.0 en Google.
