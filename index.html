@@ -119,7 +119,10 @@ nav .wrap{display:flex;align-items:center;gap:16px;padding:10px max(5vw,16px);ma
 .visit .btn{background:#fff;color:var(--red2)}
 .visit .btn.ghost{background:none;border-color:#fff;color:#fff}
 
-footer{padding:28px max(5vw,16px);color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
+footer .map{position:relative;margin:0 calc(-1*max(5vw,16px)) 24px;height:clamp(260px,40vw,380px);background:var(--bg2)}
+footer .map iframe{width:100%;height:100%;border:0;display:block;filter:grayscale(.2) contrast(1.05)}
+footer .map .btn{position:absolute;left:max(5vw,16px);bottom:16px;box-shadow:0 8px 24px rgba(0,0,0,.4)}
+footer{padding:0 max(5vw,16px) calc(28px + env(safe-area-inset-bottom));color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
 footer .wrap{display:flex;gap:16px;justify-content:space-between;flex-wrap:wrap}
 
 .float{position:fixed;right:16px;bottom:16px;z-index:6;width:58px;height:58px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 8px 24px rgba(0,0,0,.5)}
@@ -263,6 +266,10 @@ footer .wrap{display:flex;gap:16px;justify-content:space-between;flex-wrap:wrap}
 </section>
 
 <footer>
+  <div class="map">
+    <iframe title="Mapa: Taller Springer en Playas del Coco" src="https://maps.google.com/maps?q=G7XV%2B295%20Playas%20del%20Coco%2C%20Costa%20Rica&z=15&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+    <a class="btn wa" href="https://www.google.com/maps/search/?api=1&query=G7XV%2B295%20Playas%20del%20Coco%2C%20Costa%20Rica" target="_blank" rel="noopener"><span class="es">Abrir en Google Maps</span><span class="en">Open in Google Maps</span></a>
+  </div>
   <div class="wrap">
     <span>© 2026 Taller Springer Tuning Shop · Playas del Coco, Guanacaste, Costa Rica</span>
     <a href="https://www.instagram.com/tallerspringer_tunignshop/" target="_blank" rel="noopener">Instagram</a>
