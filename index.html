@@ -173,7 +173,7 @@ footer .wrap{display:flex;gap:16px;justify-content:space-between;flex-wrap:wrap}
     <div class="links">
       <a href="#servicios"><span class="es">Servicios</span><span class="en">Services</span></a>
       <a href="#trabajos"><span class="es">Trabajos</span><span class="en">Our work</span></a>
-      <a href="#repuestos"><span class="es">Repuestos</span><span class="en">Parts</span></a>
+      <a href="/catalogo"><span class="es">Catálogo</span><span class="en">Catalog</span></a>
       <a href="#visitenos"><span class="es">Contacto</span><span class="en">Contact</span></a>
     </div>
   </div>
@@ -235,14 +235,14 @@ footer .wrap{display:flex;gap:16px;justify-content:space-between;flex-wrap:wrap}
   <div class="wrap">
     <div>
       <h2><span class="es">Repuestos y accesorios</span><span class="en">Parts and accessories</span></h2>
-      <p><span class="es">Le cotizamos el repuesto que necesita y lo instalamos. Algunos de los que hemos tenido:</span><span class="en">We quote the part you need and install it. Some of what we've carried:</span></p>
+      <p><span class="es">Le cotizamos el repuesto que necesita y lo instalamos. Tenemos más de 130 repuestos en catálogo, por ejemplo:</span><span class="en">We quote the part you need and install it. We have 130+ parts in our catalog, for example:</span></p>
       <ul>
         <li><span class="es">Piñones traseros 42T, 50T y 51T para KX 250 y 450F, en verde y negro (por encargo)</span><span class="en">Rear sprockets 42T, 50T and 51T for KX 250 and 450F, green and black (to order)</span></li>
         <li><span class="es">Filtros de aire para moto</span><span class="en">Motorcycle air filters</span></li>
         <li><span class="es">Escapes y muflas (como Yoshimura), luces LED, discos y mazas</span><span class="en">Exhausts (such as Yoshimura), LED lights, discs and hubs</span></li>
       </ul>
       <p><span class="es">También llevamos su moto a Dekra para la revisión técnica.</span><span class="en">We can also take your bike to Dekra for its vehicle inspection.</span></p>
-      <div class="ctas"><a class="btn wa" href="https://wa.me/50660845340?text=Hola%2C%20busco%20un%20repuesto%20para%20mi%20moto" target="_blank" rel="noopener"><span class="es">Preguntar por un repuesto</span><span class="en">Ask about a part</span></a></div>
+      <div class="ctas"><a class="btn wa" href="/catalogo"><span class="es">Ver catálogo con precios</span><span class="en">See catalog with prices</span></a><a class="btn ghost" href="https://wa.me/50660845340?text=Hola%2C%20busco%20un%20repuesto%20para%20mi%20moto" target="_blank" rel="noopener"><span class="es">Preguntar por un repuesto</span><span class="en">Ask about a part</span></a></div>
     </div>
     <img src="img/anuncio.jpg" alt="Anuncio de Taller Springer Tuning Shop con sus servicios">
   </div>
@@ -325,7 +325,7 @@ btn.addEventListener('click',()=>setLang(root.dataset.lang==='en'?'es':'en'));
 const chat=document.getElementById('chat'),cbtn=document.getElementById('chatbtn'),log=document.getElementById('log'),form=document.getElementById('chatform');
 const hist=[];
 const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const lbl=u=>/maps/.test(u)?(root.dataset.lang==='en'?'📍 Open map':'📍 Abrir mapa'):/wa\.me/.test(u)?'WhatsApp '+(u.match(/506(\d{4})(\d{4})/)||['','',''] ).slice(1).join('-'):/instagram/.test(u)?'Instagram':u.replace(/^https?:\/\//,'').split('/')[0];
+const lbl=u=>/maps/.test(u)?(root.dataset.lang==='en'?'📍 Open map':'📍 Abrir mapa'):/wa\.me/.test(u)?'WhatsApp '+(u.match(/506(\d{4})(\d{4})/)||['','',''] ).slice(1).join('-'):/catalogo/.test(u)?(root.dataset.lang==='en'?'🛒 Parts catalog':'🛒 Ver catálogo'):/instagram/.test(u)?'Instagram':u.replace(/^https?:\/\//,'').split('/')[0];
 const fmt=s=>esc(s).replace(/\(?(https?:\/\/[^\s)<]+?)([.,]?)\)?(?=\s|$)/g,(m,u,p)=>'<a href="'+u+'" target="_blank" rel="noopener">'+lbl(u)+'</a>'+p);
 const add=(who,text)=>{const p=document.createElement('p');p.className=who;p.innerHTML=fmt(text);log.appendChild(p);log.scrollTop=log.scrollHeight;return p};
 const greet=()=>{if(!log.children.length)add('bot',root.dataset.lang==='en'?'Hi! I\'m the Taller Springer assistant. Ask me about services, hours or how to find us.':'¡Hola! Soy el asistente de Taller Springer. Pregúnteme por servicios, horario o cómo llegar.')};

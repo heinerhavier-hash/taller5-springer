@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Catálogo de repuestos · Taller Springer Tuning Shop</title>
+<meta name="description" content="Repuestos para moto en Playas del Coco: CDI, bobinas, piñones, cadenas, frenos, cables, filtros, aceites y más. Precios en colones. Pida por WhatsApp 6062-1919.">
+<link rel="canonical" href="https://springertuningshop.com/catalogo">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#0c0c0e">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Catálogo de repuestos · Taller Springer Tuning Shop">
+<meta property="og:description" content="Repuestos para moto con precio. Pida por WhatsApp y lo instalamos.">
+<meta property="og:image" content="https://springertuningshop.com/og.jpg">
+<meta property="og:url" content="https://springertuningshop.com/catalogo">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@1,700;1,800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0c0c0e;--bg2:#16161a;--bg3:#1e1e23;--steel:#c9ccd2;--ink:#f3f3f4;--mute:#a7a9b0;--red:#e3161d;--red2:#b30f14;--line:#2a2a30;--ok:#3ddc84}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip}
+img{max-width:100%;display:block}
+a{color:inherit}
+button{font:inherit;color:inherit}
+h1,h2,h3{font-family:"Barlow Condensed",Impact,sans-serif;font-style:italic;font-weight:800;line-height:1.05;margin:0}
+.en{display:none}
+html[data-lang=en] .es{display:none}
+html[data-lang=en] .en{display:revert}
+:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+
+nav{position:sticky;top:0;z-index:5;background:rgba(12,12,14,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .in{display:flex;align-items:center;gap:14px;padding:10px max(5vw,16px)}
+.brand{font-family:"Barlow Condensed",sans-serif;font-style:italic;font-weight:800;font-size:24px;text-decoration:none;white-space:nowrap}
+.brand b{color:var(--red)}
+.back{margin-left:auto;color:var(--mute);text-decoration:none;font-weight:500}
+.back:hover{color:var(--ink)}
+#cartbtn{position:relative;display:flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;border:0;background:var(--red);color:#fff;font-weight:600;cursor:pointer}
+#cartbtn svg{width:20px;height:20px}
+#cartbtn .n{background:#fff;color:var(--red2);border-radius:999px;min-width:22px;height:22px;display:grid;place-items:center;font-size:13px;padding:0 6px}
+
+header.top{padding:clamp(24px,4vw,44px) max(5vw,16px) 8px;background:radial-gradient(120% 120% at 0% 0%,#24070a 0%,var(--bg) 60%)}
+header.top h1{font-size:clamp(36px,6vw,56px)}
+header.top p{color:var(--steel);max-width:62ch;margin:10px 0 0}
+
+.tools{position:sticky;top:64px;z-index:4;background:var(--bg);padding:14px max(5vw,16px) 10px;border-bottom:1px solid var(--line)}
+.search{display:flex;align-items:center;gap:10px;background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:0 14px;max-width:560px}
+.search svg{width:20px;height:20px;flex:none;color:var(--mute)}
+.search input{flex:1;background:none;border:0;color:var(--ink);font:16px Barlow,sans-serif;min-height:48px;outline:none}
+.search:focus-within{border-color:var(--red)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:12px 0 4px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chips button{flex:none;min-height:40px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--bg2);color:var(--steel);cursor:pointer;font-weight:500;white-space:nowrap}
+.chips button[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
+.chips small{opacity:.7;margin-left:4px}
+
+main{padding:20px max(5vw,16px) 140px}
+.count{color:var(--mute);font-size:15px;margin:0 0 14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr));gap:16px}
+@media(max-width:520px){.grid{grid-template-columns:1fr 1fr;gap:10px}}
+.p{background:var(--bg2);border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
+.p .ph{all:unset;cursor:pointer;display:block;position:relative;background:#fff}
+.p .ph img{width:100%;aspect-ratio:1;object-fit:cover}
+.p .ph .noimg{aspect-ratio:1;display:grid;place-items:center;background:var(--bg3)}
+.p .ph .noimg img{width:46%;aspect-ratio:auto;opacity:.55}
+.p .ph:focus-visible{outline:2px solid var(--red);outline-offset:-2px}
+.tag{position:absolute;left:8px;top:8px;background:rgba(0,0,0,.75);color:#fff;border-radius:6px;padding:2px 8px;font-size:12.5px}
+.tag.out{background:#5a5a60}
+.p .b{padding:12px 12px 14px;display:flex;flex-direction:column;gap:6px;flex:1}
+.p h3{font-family:Barlow,sans-serif;font-style:normal;font-weight:600;font-size:15.5px;line-height:1.3}
+.p .d{color:var(--mute);font-size:13.5px;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.p .row{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:8px;padding-top:6px}
+.price{font-family:"Barlow Condensed",sans-serif;font-style:italic;font-weight:800;font-size:24px;line-height:1}
+.add{min-height:40px;min-width:40px;padding:0 12px;border-radius:8px;border:0;background:var(--red);color:#fff;font-weight:600;cursor:pointer;display:flex;align-items:center;gap:6px}
+.add:hover{background:var(--red2)}
+.add[disabled]{background:#3a3a40;color:var(--mute);cursor:not-allowed}
+.add.in{background:var(--ok);color:#06210f}
+@media(max-width:520px){.add .t{display:none}.price{font-size:21px}}
+.empty{color:var(--mute);padding:40px 0;text-align:center}
+
+/* drawer + dialog */
+.shade{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:8;display:none}
+.shade.on{display:block}
+#cart{position:fixed;top:0;right:0;bottom:0;z-index:9;width:min(420px,100%);background:var(--bg2);border-left:1px solid var(--line);display:flex;flex-direction:column;transform:translateX(100%);transition:transform .2s}
+#cart.on{transform:none}
+@media (prefers-reduced-motion:reduce){#cart{transition:none}}
+#cart header{display:flex;align-items:center;justify-content:space-between;padding:16px 18px;border-bottom:1px solid var(--line);padding-top:calc(16px + env(safe-area-inset-top))}
+#cart h2{font-size:28px}
+.x{width:44px;height:44px;border-radius:50%;border:0;background:none;font-size:28px;cursor:pointer;color:var(--ink)}
+#lines{flex:1;overflow-y:auto;padding:8px 18px}
+.ln{display:grid;grid-template-columns:56px 1fr auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.ln img,.ln .ni{width:56px;height:56px;border-radius:8px;object-fit:cover;background:var(--bg3)}
+.ln .nm{font-weight:600;font-size:15px;line-height:1.3}
+.ln .pr{color:var(--mute);font-size:14px}
+.qty{display:flex;align-items:center;gap:4px}
+.qty button{width:36px;height:36px;border-radius:8px;border:1px solid var(--line);background:var(--bg3);cursor:pointer;font-size:18px}
+.qty span{min-width:24px;text-align:center;font-weight:600}
+#cart footer{padding:16px 18px calc(16px + env(safe-area-inset-bottom));border-top:1px solid var(--line)}
+.tot{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px}
+.tot b{font-family:"Barlow Condensed",sans-serif;font-style:italic;font-size:30px}
+.note{color:var(--mute);font-size:13.5px;margin:0 0 12px}
+.send{width:100%;min-height:52px;border-radius:10px;border:0;background:#25d366;color:#06210f;font-weight:700;font-size:17px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px}
+.send svg{width:22px;height:22px;fill:currentColor}
+.send[disabled]{opacity:.5;cursor:not-allowed}
+dialog{border:1px solid var(--line);border-radius:14px;background:var(--bg2);color:var(--ink);padding:0;width:min(560px,calc(100vw - 24px));max-height:calc(100dvh - 24px)}
+dialog::backdrop{background:rgba(0,0,0,.7)}
+dialog .big{background:#fff}
+dialog .big img{width:100%;max-height:60dvh;object-fit:contain}
+dialog .in{padding:16px 18px 18px;display:flex;flex-direction:column;gap:8px}
+dialog .x{position:absolute;right:8px;top:8px;background:rgba(0,0,0,.6)}
+dialog h3{font-family:Barlow,sans-serif;font-style:normal;font-weight:600;font-size:20px}
+dialog .cat{color:var(--mute);font-size:14px}
+
+.float{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:6;width:58px;height:58px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 8px 24px rgba(0,0,0,.5)}
+.float svg{width:32px;height:32px;fill:#fff}
+#lang{position:fixed;left:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:6;min-height:48px;padding:0 16px;border-radius:999px;background:var(--bg2);border:1px solid var(--steel);color:var(--ink);font:600 15px Barlow,sans-serif;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.5)}
+@media(max-width:600px){.back .lbl{display:none}#cartbtn .lbl{display:none}}
+</style>
+</head>
+<body>
+<nav><div class="in">
+  <a class="brand" href="/">Taller <b>Springer</b></a>
+  <a class="back" href="/">← <span class="lbl"><span class="es">Volver al inicio</span><span class="en">Back to home</span></span></a>
+  <button id="cartbtn" type="button" aria-controls="cart" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6"/><circle cx="10" cy="20" r="1.4"/><circle cx="17" cy="20" r="1.4"/></svg><span class="lbl"><span class="es">Mi pedido</span><span class="en">My order</span></span><span class="n" id="cartn">0</span></button>
+</div></nav>
+
+<header class="top">
+  <h1><span class="es">Catálogo de repuestos</span><span class="en">Parts catalog</span></h1>
+  <p><span class="es">Precios en colones. Agregue lo que necesita y envíenos el pedido por WhatsApp: le confirmamos disponibilidad y, si quiere, se lo instalamos en el taller.</span><span class="en">Prices in Costa Rican colones. Add what you need and send us the order on WhatsApp: we'll confirm availability and can install it for you at the shop.</span></p>
+</header>
+
+<div class="tools">
+  <label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="search" autocomplete="off" enterkeyhint="search" aria-label="Buscar repuesto / Search parts"></label>
+  <div class="chips" id="chips" role="toolbar" aria-label="Categorías"></div>
+</div>
+
+<main>
+  <p class="count" id="count" aria-live="polite"></p>
+  <div class="grid" id="grid"></div>
+</main>
+
+<div class="shade" id="shade"></div>
+<aside id="cart" aria-label="Pedido" aria-hidden="true">
+  <header><h2><span class="es">Mi pedido</span><span class="en">My order</span></h2><button class="x" id="cartx" type="button" aria-label="Cerrar">×</button></header>
+  <div id="lines"></div>
+  <footer>
+    <div class="tot"><span class="es">Total aproximado</span><span class="en">Approximate total</span><b id="tot">₡0</b></div>
+    <p class="note"><span class="es">Le confirmamos precio final y disponibilidad por WhatsApp.</span><span class="en">We'll confirm the final price and availability on WhatsApp.</span></p>
+    <button class="send" id="send" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm4.5 12.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg><span class="es">Enviar pedido por WhatsApp</span><span class="en">Send order on WhatsApp</span></button>
+  </footer>
+</aside>
+
+<dialog id="dlg"><div class="big" id="dimg"></div><button class="x" type="button" id="dx" aria-label="Cerrar">×</button><div class="in"><span class="cat" id="dcat"></span><h3 id="dname"></h3><p id="ddesc" style="margin:0;color:var(--steel)"></p><div class="row" style="display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:6px"><span class="price" id="dprice"></span><button class="add" id="dadd" type="button"></button></div></div></dialog>
+
+<a class="float" href="https://wa.me/50660621919" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg></a>
+<button id="lang" type="button" aria-label="Change language / Cambiar idioma">English</button>
+
+<script>
+{
+const $=id=>document.getElementById(id),root=document.documentElement;
+const CAT_EN={'Accesorios':'Accessories','Aceites':'Oils','Aros y llantas':'Wheels & rims','Cables':'Cables','Copas y roles':'Bearings & cups','Eléctrico':'Electrical','Filtros de aire':'Air filters','Frenos':'Brakes','Llavines':'Ignition switches','Mano de obra':'Labor','Motor':'Engine','Piñones y cadenas':'Sprockets & chains','Suspensiones':'Suspension','Otros':'Other'};
+const T={es:{all:'Todos',add:'Agregar',added:'En pedido',out:'Agotado',ph:'Buscar repuesto (ej. CDI GN125, piñón, zapata)',n:(a,b)=>a===b?a+' productos':a+' de '+b+' productos',none:'No encontramos ese repuesto. Escríbanos por WhatsApp y se lo conseguimos.',empty:'Su pedido está vacío. Agregue productos del catálogo.',hi:'Hola Taller Springer, quiero hacer este pedido:',total:'Total aproximado',close:'¿Me confirman disponibilidad? Gracias.',cat:c=>c},
+          en:{all:'All',add:'Add',added:'In order',out:'Out of stock',ph:'Search parts (e.g. CDI GN125, sprocket, brake shoe)',n:(a,b)=>a===b?a+' products':a+' of '+b+' products',none:'We couldn\'t find that part. Message us on WhatsApp and we\'ll get it for you.',empty:'Your order is empty. Add products from the catalog.',hi:'Hi Taller Springer, I\'d like to order:',total:'Approximate total',close:'Can you confirm availability? Thanks.',cat:c=>CAT_EN[c]||c}};
+const L=()=>T[root.dataset.lang==='en'?'en':'es'];
+const fmt=n=>'₡'+Number(n).toLocaleString('es-CR').replace(/\u00a0|\s/g,' ');
+const norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+let P=[],cat='',cart={};
+try{cart=JSON.parse(localStorage.getItem('pedido')||'{}')}catch(e){}
+const save=()=>{try{localStorage.setItem('pedido',JSON.stringify(cart))}catch(e){}};
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const noimg='<div class="noimg"><img src="/icon-192.png" alt=""></div>';
+
+function chips(){
+  const cats=[...new Set(P.map(p=>p.categoria))].sort((a,b)=>a.localeCompare(b,'es'));
+  const cnt=c=>P.filter(p=>p.categoria===c).length;
+  $('chips').innerHTML=[['',L().all,P.length],...cats.map(c=>[c,L().cat(c),cnt(c)])].map(([v,t,n])=>`<button type="button" data-c="${esc(v)}" aria-pressed="${v===cat}">${esc(t)}<small>${n}</small></button>`).join('');
+}
+function addBtn(p){
+  if(!p.disponible)return `<button class="add" type="button" disabled>${L().out}</button>`;
+  const q=cart[p.id]||0;
+  return `<button class="add${q?' in':''}" type="button" data-add="${p.id}" aria-label="${esc(L().add+': '+p.nombre)}">${q?'✓ '+q:'+'}<span class="t">${q?'':' '+L().add}</span></button>`;
+}
+function render(){
+  const q=norm($('q').value.trim());
+  const words=q.split(/\s+/).filter(Boolean);
+  const list=P.filter(p=>(!cat||p.categoria===cat)&&words.every(w=>norm(p.nombre+' '+p.descripcion+' '+p.categoria).includes(w)));
+  $('count').textContent=L().n(list.length,P.length);
+  $('grid').innerHTML=list.length?list.map(p=>`<article class="p"><button class="ph" type="button" data-open="${p.id}" aria-label="${esc(p.nombre)}">${p.foto?`<img src="/${p.foto}" alt="${esc(p.nombre)}" loading="lazy" width="320" height="320">`:noimg}${p.disponible?'':`<span class="tag out">${L().out}</span>`}</button><div class="b"><h3>${esc(p.nombre)}</h3>${p.descripcion?`<p class="d">${esc(p.descripcion)}</p>`:''}<div class="row"><span class="price">${fmt(p.precio)}</span>${addBtn(p)}</div></div></article>`).join(''):`<p class="empty">${L().none}</p>`;
+}
+function drawCart(){
+  const ids=Object.keys(cart).filter(id=>P.some(p=>p.id===id));
+  const n=ids.reduce((s,id)=>s+cart[id],0);
+  $('cartn').textContent=n;
+  let tot=0;
+  $('lines').innerHTML=ids.length?ids.map(id=>{const p=P.find(x=>x.id===id);tot+=p.precio*cart[id];return `<div class="ln">${p.foto?`<img src="/${p.foto}" alt="">`:'<div class="ni"></div>'}<div><div class="nm">${esc(p.nombre)}</div><div class="pr">${fmt(p.precio)}</div></div><div class="qty"><button type="button" data-dec="${id}" aria-label="−">−</button><span>${cart[id]}</span><button type="button" data-inc="${id}" aria-label="+">+</button></div></div>`}).join(''):`<p class="empty">${L().empty}</p>`;
+  $('tot').textContent=fmt(tot);
+  $('send').disabled=!ids.length;
+}
+function setQty(id,q){if(q>0)cart[id]=q;else delete cart[id];save();drawCart();render();if($('dlg').open)fillDlg(id)}
+function openCart(on){$('cart').classList.toggle('on',on);$('shade').classList.toggle('on',on);$('cart').setAttribute('aria-hidden',!on);$('cartbtn').setAttribute('aria-expanded',on);document.body.style.overflow=on?'hidden':'';if(on)$('cartx').focus()}
+function fillDlg(id){const p=P.find(x=>x.id===id);$('dimg').innerHTML=p.foto?`<img src="/${p.foto}" alt="${esc(p.nombre)}">`:noimg;$('dcat').textContent=L().cat(p.categoria);$('dname').textContent=p.nombre;$('ddesc').textContent=p.descripcion;$('dprice').textContent=fmt(p.precio);const b=$('dadd');b.outerHTML=addBtn(p).replace('<button','<button id="dadd"')}
+document.addEventListener('click',e=>{
+  const t=e.target.closest('button');if(!t)return;
+  if(t.dataset.c!==undefined){cat=t.dataset.c;chips();render();window.scrollTo({top:0})}
+  else if(t.dataset.add){setQty(t.dataset.add,(cart[t.dataset.add]||0)+1)}
+  else if(t.dataset.inc){setQty(t.dataset.inc,cart[t.dataset.inc]+1)}
+  else if(t.dataset.dec){setQty(t.dataset.dec,cart[t.dataset.dec]-1)}
+  else if(t.dataset.open){fillDlg(t.dataset.open);$('dlg').showModal()}
+});
+$('dx').onclick=()=>$('dlg').close();
+$('dlg').addEventListener('click',e=>{if(e.target===$('dlg'))$('dlg').close()});
+$('cartbtn').onclick=()=>openCart(true);$('cartx').onclick=()=>openCart(false);$('shade').onclick=()=>openCart(false);
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('cart').classList.contains('on'))openCart(false)});
+$('send').onclick=()=>{
+  const l=L();let tot=0;
+  const rows=Object.keys(cart).map(id=>{const p=P.find(x=>x.id===id);if(!p)return'';tot+=p.precio*cart[id];return `• ${cart[id]} x ${p.nombre} (${fmt(p.precio)})`}).filter(Boolean);
+  const msg=[l.hi,...rows,`${l.total}: ${fmt(tot)}`,l.close].join('\n');
+  window.open('https://wa.me/50660621919?text='+encodeURIComponent(msg),'_blank','noopener');
+};
+let tm;$('q').addEventListener('input',()=>{clearTimeout(tm);tm=setTimeout(render,120)});
+const lb=$('lang');
+const setLang=l=>{root.dataset.lang=l;root.lang=l;lb.textContent=l==='en'?'Español':'English';$('q').placeholder=L().ph;try{localStorage.setItem('lang',l)}catch(e){};if(P.length){chips();render();drawCart()}};
+let saved=(navigator.language||'es').startsWith('en')?'en':'es';try{saved=localStorage.getItem('lang')||saved}catch(e){}
+setLang(saved);lb.onclick=()=>setLang(root.dataset.lang==='en'?'es':'en');
+const pre=new URLSearchParams(location.search);
+fetch('/data/productos.json').then(r=>r.json()).then(d=>{P=d;if(pre.get('q'))$('q').value=pre.get('q');if(pre.get('cat'))cat=pre.get('cat');chips();render();drawCart()});
+}
+</script>
+</body>
+</html>
