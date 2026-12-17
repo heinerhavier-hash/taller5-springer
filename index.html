@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 <title>Taller Springer Tuning Shop</title>
 <meta name="claude:search" content="Sitio web de un taller de motocicletas en Playas del Coco, Costa Rica: servicios de mecánica, pintura, overhaul y repuestos, galería de trabajos, horario, ubicación y botón de WhatsApp. Diseño oscuro en negro, rojo y cromo, en español e inglés. Página de inicio o landing page de negocio local.">
 <meta name="description" content="Taller de motos en Playas del Coco, Guanacaste. Mecánica general, pintura, overhaul de motor, sistema eléctrico y repuestos. Cotice por WhatsApp: 6062-1919 / 6084-5340.">
@@ -142,7 +142,23 @@ footer .wrap{display:flex;gap:16px;justify-content:space-between;flex-wrap:wrap}
 #chatform{display:flex;gap:8px;padding:10px;border-top:1px solid var(--line)}
 #chatform input{flex:1;min-height:44px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:16px Barlow,sans-serif;padding:0 12px}
 #chatform button{min-height:44px;padding:0 14px;border-radius:8px;border:0;background:var(--red);color:#fff;font:600 15px Barlow,sans-serif;cursor:pointer}
-@media(max-width:600px){#chatbtn span.lbl{display:none}}
+#quick{display:flex;gap:8px;overflow-x:auto;padding:0 10px 10px;scrollbar-width:none}
+#quick button{flex:none;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:500 15px Barlow,sans-serif;cursor:pointer}
+#chatbtn .short{display:none}
+@media(max-width:600px){
+  #chatbtn{right:max(14px,env(safe-area-inset-right));bottom:calc(84px + env(safe-area-inset-bottom));padding:0 16px}
+  #chatbtn .lbl{display:none}#chatbtn .short{display:inline}
+  .float{right:max(14px,env(safe-area-inset-right));bottom:calc(14px + env(safe-area-inset-bottom))}
+  #lang{left:max(14px,env(safe-area-inset-left));bottom:calc(14px + env(safe-area-inset-bottom))}
+  #chat{inset:0;width:100%;height:var(--vvh,100dvh);max-height:none;border:0;border-radius:0;right:auto;bottom:auto}
+  #chat header{padding:calc(10px + env(safe-area-inset-top)) 12px 10px}
+  #log p{max-width:90%;font-size:16px}
+  #chatform{padding:10px 10px calc(10px + env(safe-area-inset-bottom))}
+  #chatform input{min-height:48px}
+  #chatform button{min-height:48px;padding:0 18px}
+  body.chat-open{overflow:hidden}
+  body.chat-open #lang,body.chat-open #chatbtn,body.chat-open .float{display:none}
+}
 </style>
 </head>
 <body>
@@ -256,11 +272,12 @@ footer .wrap{display:flex;gap:16px;justify-content:space-between;flex-wrap:wrap}
 <a class="float" href="https://wa.me/50660621919" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg></a>
 
 <button id="lang" type="button" aria-label="Change language / Cambiar idioma">English</button>
-<button id="chatbtn" type="button" aria-expanded="false" aria-controls="chat"><i></i><span class="lbl"><span class="es">¿Preguntas? Chatee</span><span class="en">Questions? Chat</span></span><span class="lbl" style="display:none"></span></button>
+<button id="chatbtn" type="button" aria-expanded="false" aria-controls="chat"><i></i><span class="lbl"><span class="es">¿Preguntas? Chatee</span><span class="en">Questions? Chat</span></span><span class="short">Chat</span></button>
 <section id="chat" aria-label="Asistente del taller">
   <header><div><b>Asistente Springer</b><small><span class="es">Responde al instante · 24/7</span><span class="en">Instant answers · 24/7</span></small></div><button type="button" id="chatclose" aria-label="Cerrar">×</button></header>
   <div id="log" aria-live="polite"></div>
-  <form id="chatform"><input id="chatin" autocomplete="off" maxlength="600" placeholder="Escriba su pregunta…" aria-label="Mensaje"><button type="submit"><span class="es">Enviar</span><span class="en">Send</span></button></form>
+  <div id="quick"></div>
+  <form id="chatform"><input id="chatin" autocomplete="off" enterkeyhint="send" maxlength="600" placeholder="Escriba su pregunta…" aria-label="Mensaje"><button type="submit"><span class="es">Enviar</span><span class="en">Send</span></button></form>
 </section>
 <script>
 {
@@ -303,11 +320,17 @@ const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&q
 const fmt=s=>esc(s).replace(/(https?:\/\/[^\s)]+)/g,'<a href="$1" target="_blank" rel="noopener">$1</a>');
 const add=(who,text)=>{const p=document.createElement('p');p.className=who;p.innerHTML=fmt(text);log.appendChild(p);log.scrollTop=log.scrollHeight;return p};
 const greet=()=>{if(!log.children.length)add('bot',root.dataset.lang==='en'?'Hi! I\'m the Taller Springer assistant. Ask me about services, hours or how to find us.':'¡Hola! Soy el asistente de Taller Springer. Pregúnteme por servicios, horario o cómo llegar.')};
-const toggle=o=>{chat.classList.toggle('open',o);cbtn.setAttribute('aria-expanded',o);if(o){greet();chatin.focus()}};
+const mobile=()=>matchMedia('(max-width:600px)').matches;
+const vv=window.visualViewport;const fit=()=>{if(vv)document.documentElement.style.setProperty('--vvh',vv.height+'px');log.scrollTop=log.scrollHeight};
+if(vv){vv.addEventListener('resize',fit);vv.addEventListener('scroll',()=>{if(chat.classList.contains('open')&&mobile())window.scrollTo(0,0)})}
+const quickQ=()=>root.dataset.lang==='en'?['Opening hours','Where are you?','Get a quote','Do you paint?']:['Horario','¿Dónde están?','Cotizar un trabajo','¿Hacen pintura?'];
+const drawQuick=()=>{const q=document.getElementById('quick');q.innerHTML='';quickQ().forEach(t=>{const b=document.createElement('button');b.type='button';b.textContent=t;b.addEventListener('click',()=>{chatin.value=t;form.requestSubmit()});q.appendChild(b)})};
+const toggle=o=>{chat.classList.toggle('open',o);document.body.classList.toggle('chat-open',o);cbtn.setAttribute('aria-expanded',o);if(o){fit();greet();drawQuick();if(!mobile())chatin.focus()}else cbtn.focus()};
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&chat.classList.contains('open'))toggle(false)});
 cbtn.addEventListener('click',()=>toggle(!chat.classList.contains('open')));
 document.getElementById('chatclose').addEventListener('click',()=>toggle(false));
 let busy=false;
-form.addEventListener('submit',async e=>{e.preventDefault();const q=chatin.value.trim();if(!q||busy)return;busy=true;chatin.value='';add('me',q);hist.push({role:'user',content:q});
+form.addEventListener('submit',async e=>{e.preventDefault();const q=chatin.value.trim();if(!q||busy)return;busy=true;chatin.value='';document.getElementById('quick').style.display='none';add('me',q);hist.push({role:'user',content:q});
   const wait=add('bot','…');
   try{const r=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages:hist.slice(-10)})});const d=await r.json();if(!r.ok||!d.reply)throw 0;wait.innerHTML=fmt(d.reply);hist.push({role:'assistant',content:d.reply})}
   catch(err){wait.innerHTML=fmt(root.dataset.lang==='en'?'Sorry, I can\'t answer right now. Write to us on WhatsApp: https://wa.me/50660621919':'Disculpe, no puedo responder ahora. Escríbanos por WhatsApp: https://wa.me/50660621919')}
