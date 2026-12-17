@@ -185,8 +185,14 @@ function addBtn(p){
 }
 function render(){
   const q=norm($('q').value.trim());
-  const words=q.split(/\s+/).filter(Boolean);
-  const list=P.filter(p=>(!cat||p.categoria===cat)&&words.every(w=>norm(p.nombre+' '+p.descripcion+' '+p.categoria).includes(w)));
+  const words=q.replace(/[^a-z0-9]+/g,' ').split(' ').filter(Boolean);
+  const base=P.filter(p=>!cat||p.categoria===cat);
+  // Puntaje: palabra exacta = 1 (también sin espacios/puntos: "cdi" = "C.D.I"); solo la parte de letras de un modelo ("gn" de "gn125") = 0.5
+  const score=p=>{const t=' '+norm(p.nombre+' '+p.descripcion+' '+p.categoria).replace(/[^a-z0-9]+/g,' ')+' ',tc=t.replace(/ /g,'');
+    return words.reduce((s,w)=>{if(t.includes(w)||tc.includes(w))return s+1;const m=w.match(/^([a-z]{2,})\d+$/);return s+(m&&t.includes(' '+m[1])?0.5:0)},0)};
+  let list=base;
+  if(words.length){const sc=base.map(p=>[p,score(p)]);const full=sc.filter(x=>x[1]===words.length);
+    if(full.length)list=full.map(x=>x[0]);else{const mx=Math.max(0,...sc.map(x=>x[1]));list=mx?sc.filter(x=>x[1]===mx).map(x=>x[0]):[]}}
   $('count').textContent=L().n(list.length,P.length);
   $('grid').innerHTML=list.length?list.map(p=>`<article class="p"><button class="ph" type="button" data-open="${p.id}" aria-label="${esc(p.nombre)}">${p.foto?`<img src="${src(p.foto)}" alt="${esc(p.nombre)}" loading="lazy" width="320" height="320">`:noimg}${p.disponible?'':`<span class="tag out">${L().out}</span>`}</button><div class="b"><h3>${esc(p.nombre)}</h3>${p.descripcion?`<p class="d">${esc(p.descripcion)}</p>`:''}<div class="row"><span class="price">${fmt(p.precio)}</span>${addBtn(p)}</div></div></article>`).join(''):`<p class="empty">${L().none}</p>`;
 }
